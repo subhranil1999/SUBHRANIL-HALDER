@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subhranil Halder – Portfolio</title>
+<meta name="description" content="Portfolio of Subhranil Halder">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F5; --surface:#FFFFFF; --ink:#101B35; --muted:#55607A; --line:#D3DAE6; --accent:#2B4CFF; --accent-ink:#FFFFFF;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0D1222; --surface:#161D33; --ink:#EAEEF8; --muted:#9AA5C0; --line:#2A3452; --accent:#7C93FF; --accent-ink:#0D1222;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+header.top .brand{font:700 1.1rem var(--display);text-decoration:none}
+nav a{margin-left:1.25rem;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+.hero{padding:4.5rem 0 3.5rem}
+.hero h1{font:800 clamp(3rem,11vw,8rem)/.92 var(--display);letter-spacing:-.03em;margin:0 0 1.5rem}
+.hero p.role{font:500 clamp(1.15rem,2.5vw,1.5rem)/1.4 var(--display);color:var(--muted);margin:0 0 .75rem;max-width:32ch}
+.hero p.bio{max-width:62ch;margin:0 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.75rem 1.25rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:background .15s,color .15s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font:700 clamp(1.8rem,4vw,2.5rem) var(--display);margin:0 0 1.75rem;letter-spacing:-.02em}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.thumb{aspect-ratio:4/3;background:var(--line);display:grid;place-items:center;color:var(--muted);font:600 .95rem var(--display)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .body{padding:1rem 1.15rem 1.25rem}
+.card h3{font:700 1.2rem var(--display);margin:0 0 .35rem}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tags span{font-size:.82rem;padding:.15rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.skills{display:flex;flex-wrap:wrap;gap:.6rem;padding:0;margin:0;list-style:none}
+.skills li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.5rem .9rem;font-weight:500}
+.about{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:760px){.about{grid-template-columns:1.4fr 1fr}}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{padding:0 0 1.1rem 1rem;border-left:3px solid var(--accent);margin-bottom:.4rem}
+.timeline b{display:block;font-family:var(--display);font-size:1.05rem}
+.timeline span{color:var(--muted);font-size:.95rem}
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1 id="name"></h1>
+      <p class="role" id="role"></p>
+      <p class="bio" id="bio"></p>
+      <div class="btns" id="heroBtns"></div>
+    </div>
+  </main>
+</div>
+
+<section id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <div class="grid" id="projects"></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p id="aboutText"></p>
+      <h3 style="font:700 1.2rem var(--display);margin:1.5rem 0 .75rem">Skills and tools</h3>
+      <ul class="skills" id="skills"></ul>
+    </div>
+    <div>
+      <h3 style="font:700 1.2rem var(--display);margin:0 0 1rem">Experience</h3>
+      <ul class="timeline" id="experience"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p id="contactText" style="max-width:52ch"></p>
+  <div class="btns" id="contactBtns"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span id="copy"></span>
+  <span id="footLinks"></span>
+</div></footer>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK ONLY. Everything on the page comes from here.
+   Replace every line marked TODO with your own details.
+   ============================================================ */
+const SITE = {
+  name: "Subhranil Halder",
+  role: "Your role or title here",                          // TODO e.g. "UI/UX designer"
+  bio: "Write one or two sentences on what you do and who you do it for.", // TODO
+  email: "you@example.com",                                  // TODO
+  behance: "https://www.behance.net/subhranilhalder",
+  linkedin: "https://www.linkedin.com/in/subhranil-halder-2aaaba21b/",
+  github: "",                                                // TODO optional, e.g. "https://github.com/yourname"
+  resume: "",                                                // TODO optional, e.g. "resume.pdf" (upload the file next to index.html)
+
+  aboutText: "Write a short paragraph about your background, what you care about, and the kind of work you want to do next.", // TODO
+
+  skills: ["Skill one", "Skill two", "Skill three", "Skill four"], // TODO
+
+  experience: [                                              // TODO add or remove entries
+    { title: "Job title", where: "Company or college", when: "2022 – Present" },
+    { title: "Previous role", where: "Company or college", when: "2020 – 2022" }
+  ],
+
+  projects: [                                                // TODO 3 to 6 of your best projects
+    {
+      title: "Project name",
+      blurb: "One line on the problem, your role, and the result.",
+      tags: ["Tag", "Tag"],
+      link: "https://www.behance.net/subhranilhalder",       // link to the Behance project or live site
+      image: ""                                              // optional, e.g. "images/project1.jpg"
+    },
+    {
+      title: "Project name",
+      blurb: "One line on the problem, your role, and the result.",
+      tags: ["Tag", "Tag"],
+      link: "https://www.behance.net/subhranilhalder",
+      image: ""
+    },
+    {
+      title: "Project name",
+      blurb: "One line on the problem, your role, and the result.",
+      tags: ["Tag", "Tag"],
+      link: "https://www.behance.net/subhranilhalder",
+      image: ""
+    }
+  ]
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, kids = []) => {
+  const n = Object.assign(document.createElement(tag), props);
+  kids.forEach(k => n.append(k));
+  return n;
+};
+const btn = (label, href, primary) =>
+  el("a", { className: "btn" + (primary ? " primary" : ""), href, textContent: label,
+            target: href.startsWith("http") ? "_blank" : "", rel: "noopener" });
+
+document.title = SITE.name + " – Portfolio";
+$("brand").textContent = SITE.name;
+$("name").textContent = SITE.name;
+$("role").textContent = SITE.role;
+$("bio").textContent = SITE.bio;
+$("aboutText").textContent = SITE.aboutText;
+$("copy").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
+
+const hero = $("heroBtns");
+hero.append(btn("See my work", "#work", true), btn("Behance", SITE.behance), btn("LinkedIn", SITE.linkedin));
+if (SITE.resume) hero.append(btn("Download resume", SITE.resume));
+
+SITE.projects.forEach(p => {
+  const thumb = el("div", { className: "thumb" });
+  if (p.image) thumb.append(el("img", { src: p.image, alt: p.title, loading: "lazy" }));
+  else thumb.textContent = "Add an image";
+  const body = el("div", { className: "body" }, [
+    el("h3", { textContent: p.title }),
+    el("p", { textContent: p.blurb }),
+    el("div", { className: "tags" }, (p.tags || []).map(t => el("span", { textContent: t })))
+  ]);
+  $("projects").append(el("a", { className: "card", href: p.link, target: "_blank", rel: "noopener" }, [thumb, body]));
+});
+
+SITE.skills.forEach(s => $("skills").append(el("li", { textContent: s })));
+SITE.experience.forEach(x => $("experience").append(
+  el("li", {}, [el("b", { textContent: x.title }), el("span", { textContent: x.where + " · " + x.when })])
+));
+
+$("contactText").textContent = "Have a project or an opportunity in mind? Send an email or message me on LinkedIn.";
+const c = $("contactBtns");
+c.append(btn("Email me", "mailto:" + SITE.email, true), btn("LinkedIn", SITE.linkedin), btn("Behance", SITE.behance));
+if (SITE.github) c.append(btn("GitHub", SITE.github));
+</script>
+</body>
+</html>
